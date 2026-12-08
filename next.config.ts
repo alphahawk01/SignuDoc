@@ -11,6 +11,9 @@ const { version } = JSON.parse(readFileSync("./package.json", "utf8")) as {
 };
 
 const nextConfig: NextConfig = {
+  // Local only: lets `next dev` serve pages opened through the Cloudflare
+  // tunnel. Has no effect on production builds.
+  allowedDevOrigins: ["sign.premierdata-technology.com"],
   env: {
     NEXT_PUBLIC_SIGNUDOC_VERSION: version,
     // Whether Vercel BotID is on, decided once at build time so the browser
