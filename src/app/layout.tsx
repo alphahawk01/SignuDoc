@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -33,6 +34,7 @@ export default function RootLayout({
         className={`${plusJakartaSans.variable} ${notoSansThai.variable} antialiased`}
       >
         <TooltipProvider>{children}</TooltipProvider>
+        <Analytics />
       </body>
     </html>
   );
